@@ -73,9 +73,9 @@ test('hint levels and trend', () => {
 
 test('shareText hides numbers', () => {
   const text = shareText({ num: 4, won: true, guesses: [{ value: 1233, d: 2 }, { value: 1231, d: 0 }] });
-  assert.equal(text, 'Primedle #4 2/3\n🟧🟩\nhttps://a-nelas.github.io/primedle/');
+  assert.equal(text, 'Primedle #4 2/5\n🟧🟩\nhttps://a-nelas.github.io/primedle/');
   const lost = shareText({ num: 4, won: false, guesses: [{ d: 6 }, { d: 3 }, { d: 1 }] });
-  assert.match(lost, /^Primedle #4 X\/3\n🟦🟨🟥\n/);
+  assert.match(lost, /^Primedle #4 X\/5\n🟦🟨🟥\n/);
 });
 
 test('hint colour fades from green (spot on) to red (far off)', () => {

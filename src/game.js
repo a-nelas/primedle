@@ -49,8 +49,10 @@ const targets = closestPrimes(N);
 
 const state = cleanState(store.get(STATE_KEY, null), { key, N, targets, reach: REACH, maxTries: MAX_TRIES });
 
-const defaultStats = { played: 0, wins: 0, streak: 0, maxStreak: 0, dist: [0, 0, 0], lastWinKey: null };
+const defaultStats = { played: 0, wins: 0, streak: 0, maxStreak: 0, dist: Array(MAX_TRIES).fill(0), lastWinKey: null };
 const stats = { ...defaultStats, ...store.get(STATS_KEY, {}) };
+// one slot per try (older saves only had 3)
+stats.dist = Array.from({ length: MAX_TRIES }, (_, i) => Number(stats.dist?.[i]) || 0);
 if (stats.lastWinKey !== key && stats.lastWinKey !== yesterdayKey(key)) stats.streak = 0;
 
 // ---- game ----------------------------------------------------------------

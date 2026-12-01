@@ -1,4 +1,4 @@
-export const MAX_TRIES = 3;
+export const MAX_TRIES = 5;
 export const SITE_URL = 'https://a-nelas.github.io/primedle/';
 
 /**
